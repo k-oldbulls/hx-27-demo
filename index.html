@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare the wire harness simulators | HX-27</title>
+<meta name="description" content="Explore the original wire harness demo and the upgraded HX-27 3D model. Compare the same vibration study using synthetic data.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark; font:16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0c131b;color:#f3f7fb}
+body{margin:0}
+header{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;padding:10px 20px;border-bottom:1px solid #34414f;background:#101b26}
+h1{font-size:1rem;letter-spacing:-.015em;margin:0;font-weight:600;display:flex;align-items:center;gap:12px}
+svg{width:26px;height:26px;flex-shrink:0;color:#75dcec}
+nav{display:flex;align-items:stretch;padding:3px;background:#070e16;border:1px solid #354352;border-radius:10px}
+a{color:#b8c9d7;font-size:.9rem;display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:36px;padding:0 16px;border-radius:7px;font-weight:550}
+a:hover{background:#243344;color:white}
+a[aria-current]{background:#78ddea;color:#091822}
+a:focus-visible{outline:3px solid #ffc764;outline-offset:2px}
+#open{justify-self:end;color:#91e6f1;padding:0 8px;gap:7px}
+#open svg,.cap svg{width:16px;height:16px}
+main{display:grid;height:calc(100vh - 65px);height:calc(100dvh - 65px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+section{display:flex;flex-direction:column;min-width:0;min-height:0}
+iframe{display:block;border:0;width:100%;height:100%;min-height:0;flex:1}
+.cap{display:none;background:#1a2836;border-bottom:1px solid #36495c}
+.cap a{gap:8px;color:#b9f4ff;border-radius:0}
+[hidden]{display:none!important}
+body[data-mode="both"] main{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#52606f}
+body[data-mode="both"] .cap{display:block}
+.small{display:none}
+@media(max-width:850px){
+ header{padding:9px 10px;grid-template-columns:1fr auto;gap:8px}
+ h1{font-size:.94rem;gap:8px}
+ h1 svg{width:20px;height:20px}
+ #open{font-size:.875rem;min-height:26px;padding:0 3px}
+ nav{grid-row:2;grid-column:1/-1}
+ nav a{flex:1;padding:0 5px}
+ main{height:calc(100vh - 97px);height:calc(100dvh - 97px)}
+ body[data-mode="both"] main{grid-template-columns:1fr;grid-template-rows:repeat(2,max(650px,85dvh));height:auto}
+ .wide{display:none}.small{display:inline}
+}
+</style>
+</head>
+<body data-mode="new">
+<svg style="display:none" aria-hidden="true"><symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M10 5H4v15h15v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<header>
+<h1><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 4v16M5 12h4m6 0h4"/></svg>Compare demos</h1>
+<nav aria-label="Choose a simulator view">
+<a href="#original">Original</a>
+<a href="#new" aria-current="page">HX-27</a>
+<a href="#both"><span class="wide">Side by side</span><span class="small">Both</span></a>
+</nav>
+<a id="open" href="./hx-27/" target="_blank" rel="noopener">Open in new tab<svg aria-hidden="true"><use href="#external"/></svg></a>
+</header>
+<main>
+<section id="first" hidden aria-label="Original demo">
+<div class="cap"><a href="./original/" target="_blank" rel="noopener">Original<svg aria-hidden="true"><use href="#external"/></svg></a></div>
+<iframe title="Original wire harness simulator" data-src="./original/"></iframe>
+</section>
+<section id="second" aria-label="New HX-27 demo">
+<div class="cap"><a href="./hx-27/" target="_blank" rel="noopener">HX-27<svg aria-hidden="true"><use href="#external"/></svg></a></div>
+<iframe title="HX-27 3D wire harness simulator" data-src="./hx-27/"></iframe>
+</section>
+</main>
+<noscript>Enable JavaScript to run the simulators.</noscript>
+<script>
+function updateView(){
+ const mode=['#original','#both'].includes(location.hash)?location.hash.slice(1):'new';
+ document.body.dataset.mode=mode;
+ for(const a of document.querySelectorAll('nav a')){
+   if(a.getAttribute('href')==='#'+mode)a.setAttribute('aria-current','page');
+   else a.removeAttribute('aria-current');
+ }
+ const open=document.getElementById('open');
+ open.hidden=mode==='both';
+ open.href=mode==='original'?'./original/':'./hx-27/';
+ for(const [id,view] of [['first','original'],['second','new']]){
+   const panel=document.getElementById(id),frame=panel.querySelector('iframe');
+   panel.hidden=mode!=='both'&&mode!==view;
+   if(!panel.hidden&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
+ }
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',updateView);
+updateView();
+</script>
+</body>
+</html>
